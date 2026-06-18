@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tic Tac Toe</title>
+    <style>
+        * {
+            margin: 0;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body {
+            background: rgb(26, 27, 32);
+        }
+        #Wholepage {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        #console {
+            color: gray
+        }
+
+        #Cells {
+            margin-top: 10px;
+            width: 300px;
+            height: 300px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .cell {
+            background: rgb(43, 43, 43);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+        }
+        #ResetGame {
+            cursor: pointer;
+            margin-top: 15px;
+            border-radius: 5px;
+            padding: 7px;
+            background: rgb(22, 113, 143);
+        }
+    </style>
+</head>
+<body>
+    <div id="Wholepage">
+        <h2>AI Tic Tac Toe</h2>
+        <div id="console">Your Turn</div>
+        <div id="Cells">
+            <div id="cell-0" class="cell" onclick="makeMoveOnHTMLGrid(0, 'X')"></div>
+            <div id="cell-1" class="cell" onclick="makeMoveOnHTMLGrid(1, 'X')"></div>
+            <div id="cell-2" class="cell" onclick="makeMoveOnHTMLGrid(2, 'X')"></div>
+            <div id="cell-3" class="cell" onclick="makeMoveOnHTMLGrid(3, 'X')"></div>
+            <div id="cell-4" class="cell" onclick="makeMoveOnHTMLGrid(4, 'X')"></div>
+            <div id="cell-5" class="cell" onclick="makeMoveOnHTMLGrid(5, 'X')"></div>
+            <div id="cell-6" class="cell" onclick="makeMoveOnHTMLGrid(6, 'X')"></div>
+            <div id="cell-7" class="cell" onclick="makeMoveOnHTMLGrid(7, 'X')"></div>
+            <div id="cell-8" class="cell" onclick="makeMoveOnHTMLGrid(8, 'X')"></div>
+        </div>
+        <div id="ResetGame" onclick="resetGame()">Reset Game</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
