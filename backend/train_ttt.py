@@ -5,14 +5,11 @@ import os
 from sklearn.neural_network import MLPClassifier
 import joblib
 
-# =====================================================================
-# 1. THE PERFECT MINIMAX ENGINE
-# =====================================================================
 
 WINNING_COMBOS = [
-    [0, 1, 2], [3, 4, 5], [6, 7, 8], # Rows
-    [0, 3, 6], [1, 4, 7], [2, 5, 8], # Columns
-    [0, 4, 8], [2, 4, 6]             # Diagonals
+    [0, 1, 2], [3, 4, 5], [6, 7, 8], 
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6]             
 ]
 
 def check_win(board, player):
@@ -25,8 +22,8 @@ def is_board_full(board):
     return 0 not in board
 
 def minimax(board, depth, is_maximizing):
-    if check_win(board, 1): return 10 - depth   # Human (X) win
-    if check_win(board, -1): return depth - 10  # AI (O) win
+    if check_win(board, 1): return 10 - depth 
+    if check_win(board, -1): return depth - 10  
     if is_board_full(board): return 0
 
     if is_maximizing:
@@ -105,7 +102,6 @@ def generate_dataset(num_games=3000):
                     X_data.append(list(board))
                     y_data.append(move)
             else:
-                # Opponent turn
                 if play_style == "defensive":
                     move = get_best_move(board, 1)
                 else:
